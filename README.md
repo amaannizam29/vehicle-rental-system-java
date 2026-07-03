@@ -319,46 +319,80 @@ Constraints
 
 Source File Relationships
 
-File	Depends On	Purpose
-Main.java	Menu	Application entry point
-Menu.java	RentalShop, Scanner	User interface
-RentalShop.java	Vehicle, Customer, RentalAgreement	Business logic
-RentalAgreement.java	Vehicle, Customer, CostCalculator	Rental record
-CostCalculator.java	None	Price calculation
-Vehicle.java	None	Base vehicle class
-Car.java	Vehicle	Car implementation
-Truck.java	Vehicle	Truck implementation
-Motorcycle.java	Vehicle	Motorcycle implementation
-Customer.java	None	Customer data
+graph TD
 
+    Main["Main.java"]
+    Menu["Menu.java"]
+    Shop["RentalShop.java"]
+    Vehicle["Vehicle.java"]
+    Car["Car.java"]
+    Truck["Truck.java"]
+    Motorcycle["Motorcycle.java"]
+    Customer["Customer.java"]
+    Agreement["RentalAgreement.java"]
+    Calculator["CostCalculator.java"]
+
+    Main -->|"starts"| Menu
+    Menu -->|"owns"| Shop
+
+    Shop -->|"stores"| Vehicle
+    Shop -->|"stores"| Customer
+    Shop -->|"owns"| Agreement
+
+    Agreement -->|"has-a"| Vehicle
+    Agreement -->|"has-a"| Customer
+    Agreement -.->|"uses"| Calculator
+
+    Car --|>"extends"| Vehicle
+    Truck --|>"extends"| Vehicle
+    Motorcycle --|>"extends"| Vehicle
 ⸻
 
 Dependency Diagram
 
-graph TD
+graph LR
+
     Main --> Menu
     Menu --> RentalShop
+
     RentalShop --> Vehicle
     RentalShop --> Customer
     RentalShop --> RentalAgreement
+
     RentalAgreement --> Vehicle
     RentalAgreement --> Customer
     RentalAgreement --> CostCalculator
+
     Car --> Vehicle
     Truck --> Vehicle
     Motorcycle --> Vehicle
+
 
 ⸻
 
 Data Flow
 
 flowchart LR
+
+    User([User])
+    Menu[Menu.java]
+    Shop[RentalShop.java]
+
+    Vehicles["Vehicle[]"]
+    Customers["Customer[]"]
+    Agreements["RentalAgreement[]"]
+
+    Cost["CostCalculator"]
+
     User --> Menu
-    Menu --> RentalShop
-    RentalShop --> VehicleArray["Vehicle[]"]
-    RentalShop --> CustomerArray["Customer[]"]
-    RentalShop --> AgreementArray["RentalAgreement[]"]
-    AgreementArray --> CostCalculator
+    Menu --> Shop
+
+    Shop --> Vehicles
+    Shop --> Customers
+    Shop --> Agreements
+
+    Agreements --> Cost
+    Cost --> Agreements
 
 ⸻
 
