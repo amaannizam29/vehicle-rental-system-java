@@ -319,39 +319,29 @@ Constraints
 
 Source File Relationships
 
+```mermaid
 graph TD
+    Main[Main.java] --> Menu[Menu.java]
+    Menu --> RentalShop[RentalShop.java]
 
-    Main["Main.java"]
-    Menu["Menu.java"]
-    Shop["RentalShop.java"]
-    Vehicle["Vehicle.java"]
-    Car["Car.java"]
-    Truck["Truck.java"]
-    Motorcycle["Motorcycle.java"]
-    Customer["Customer.java"]
-    Agreement["RentalAgreement.java"]
-    Calculator["CostCalculator.java"]
+    RentalShop --> Vehicle[Vehicle.java]
+    RentalShop --> Customer[Customer.java]
+    RentalShop --> RentalAgreement[RentalAgreement.java]
 
-    Main -->|"starts"| Menu
-    Menu -->|"owns"| Shop
+    RentalAgreement --> Vehicle
+    RentalAgreement --> Customer
+    RentalAgreement --> CostCalculator[CostCalculator.java]
 
-    Shop -->|"stores"| Vehicle
-    Shop -->|"stores"| Customer
-    Shop -->|"owns"| Agreement
-
-    Agreement -->|"has-a"| Vehicle
-    Agreement -->|"has-a"| Customer
-    Agreement -.->|"uses"| Calculator
-
-    Car --|>"extends"| Vehicle
-    Truck --|>"extends"| Vehicle
-    Motorcycle --|>"extends"| Vehicle
+    Car[Car.java] --> Vehicle
+    Truck[Truck.java] --> Vehicle
+    Motorcycle[Motorcycle.java] --> Vehicle
+```
 ⸻
 
 Dependency Diagram
 
+```mermaid
 graph LR
-
     Main --> Menu
     Menu --> RentalShop
 
@@ -366,33 +356,25 @@ graph LR
     Car --> Vehicle
     Truck --> Vehicle
     Motorcycle --> Vehicle
+```
 
 
 ⸻
 
 Data Flow
 
+```mermaid
 flowchart LR
+    User((User)) --> Menu
+    Menu --> RentalShop
 
-    User([User])
-    Menu[Menu.java]
-    Shop[RentalShop.java]
+    RentalShop --> Vehicles[Vehicle Array]
+    RentalShop --> Customers[Customer Array]
+    RentalShop --> Agreements[Rental Agreement Array]
 
-    Vehicles["Vehicle[]"]
-    Customers["Customer[]"]
-    Agreements["RentalAgreement[]"]
-
-    Cost["CostCalculator"]
-
-    User --> Menu
-    Menu --> Shop
-
-    Shop --> Vehicles
-    Shop --> Customers
-    Shop --> Agreements
-
-    Agreements --> Cost
-    Cost --> Agreements
+    Agreements --> CostCalculator
+    CostCalculator --> Agreements
+```
 
 ⸻
 
