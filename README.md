@@ -191,3 +191,230 @@ A few choices worth explaining:
 - Vehicle is a normal class, not abstract, because abstract classes were not part of the course. I never create a plain Vehicle. Every vehicle is a Car, a Truck, or a Motorcycle.
 - The pricing rule sits in its own CostCalculator class, so it is in one place and easy to change.
 - A vehicle cannot be rented twice at once. Renting sets its available flag to false, and it only goes back to true on return. rentVehicle checks that flag before it creates an agreement.
+Developer Manual Additions
+
+Functional Requirements
+
+The system shall provide the following functions:
+
+FR-1: Vehicle Management
+
+* The system shall store vehicles in memory.
+* The system shall support different vehicle types:
+    * Car
+    * Truck
+    * Motorcycle
+* The system shall display all vehicles.
+* The system shall display only available vehicles.
+
+FR-2: Customer Management
+
+* The system shall register new customers.
+* The system shall store customer information in memory.
+* The system shall display all registered customers.
+
+FR-3: Vehicle Rental
+
+* The system shall allow renting a vehicle to a customer.
+* The system shall verify that the vehicle exists.
+* The system shall verify that the customer exists.
+* The system shall verify that the vehicle is available.
+* The system shall calculate the rental cost automatically.
+* The system shall create a rental agreement.
+
+FR-4: Vehicle Return
+
+* The system shall allow returning a rented vehicle.
+* The system shall change the vehicle status back to available.
+
+FR-5: Rental Agreement Management
+
+* The system shall store rental agreements.
+* The system shall display all rental agreements.
+
+FR-6: Price Calculation
+
+* The system shall calculate the rental cost based on:
+    * daily rental rate,
+    * number of rental days.
+* The system shall apply a 10% discount for rentals of seven days or longer.
+
+⸻
+
+User Requirements
+
+The user of the system shall be able to:
+
+* Start the application from the command line.
+* View all available vehicles.
+* View all vehicles.
+* Register a customer.
+* View all customers.
+* Rent a vehicle.
+* Return a vehicle.
+* View all rental agreements.
+* Exit the application safely.
+
+The user interface shall:
+
+* use a simple text menu,
+* require only keyboard input,
+* provide readable output,
+* operate entirely inside the terminal.
+
+⸻
+
+Non-Functional Requirements
+
+Performance
+
+* The program shall respond immediately for all operations.
+* The program shall support up to 100 vehicles, customers, and rental agreements.
+
+Usability
+
+* The menu shall be easy to understand.
+* Output shall be human-readable.
+* Input shall follow a simple numeric menu structure.
+
+Reliability
+
+* A vehicle shall never be rented twice simultaneously.
+* Rental prices shall always be calculated consistently.
+
+Maintainability
+
+* Business logic shall be separated into classes.
+* Pricing logic shall exist in one dedicated class.
+* Vehicle types shall be extendable through inheritance.
+
+Portability
+
+* The program shall run on any operating system supporting Java 21 or newer.
+
+⸻
+
+Assumptions and Constraints
+
+Assumptions
+
+* Users enter valid input.
+* The number of objects will not exceed 100.
+* The application is used by one employee at a time.
+* All vehicles have a positive daily rental rate.
+
+Constraints
+
+* Only concepts covered in the course are used.
+* No graphical user interface.
+* No database.
+* No file storage.
+* No collections framework (ArrayList, HashMap, etc.).
+* Fixed-size arrays only.
+* Single-threaded execution.
+* Console-based interaction only.
+
+⸻
+
+Source File Relationships
+
+File	Depends On	Purpose
+Main.java	Menu	Application entry point
+Menu.java	RentalShop, Scanner	User interface
+RentalShop.java	Vehicle, Customer, RentalAgreement	Business logic
+RentalAgreement.java	Vehicle, Customer, CostCalculator	Rental record
+CostCalculator.java	None	Price calculation
+Vehicle.java	None	Base vehicle class
+Car.java	Vehicle	Car implementation
+Truck.java	Vehicle	Truck implementation
+Motorcycle.java	Vehicle	Motorcycle implementation
+Customer.java	None	Customer data
+
+⸻
+
+Dependency Diagram
+
+graph TD
+    Main --> Menu
+    Menu --> RentalShop
+    RentalShop --> Vehicle
+    RentalShop --> Customer
+    RentalShop --> RentalAgreement
+    RentalAgreement --> Vehicle
+    RentalAgreement --> Customer
+    RentalAgreement --> CostCalculator
+    Car --> Vehicle
+    Truck --> Vehicle
+    Motorcycle --> Vehicle
+
+⸻
+
+Data Flow
+
+flowchart LR
+    User --> Menu
+    Menu --> RentalShop
+    RentalShop --> VehicleArray["Vehicle[]"]
+    RentalShop --> CustomerArray["Customer[]"]
+    RentalShop --> AgreementArray["RentalAgreement[]"]
+    AgreementArray --> CostCalculator
+
+⸻
+
+Program Workflow
+
+1. Main creates the Menu object.
+2. Menu creates the RentalShop object.
+3. RentalShop loads demo data.
+4. The user selects a menu option.
+5. Menu calls the corresponding RentalShop method.
+6. RentalShop updates arrays and object states.
+7. Results are printed to the console.
+8. The process repeats until Exit is selected.
+
+⸻
+
+Object-Oriented Concepts Used
+
+OOP Concept	Implementation
+Encapsulation	Private fields with getter/setter methods
+Inheritance	Car, Truck, Motorcycle extend Vehicle
+Polymorphism	displayInfo() method overriding
+Association	RentalAgreement contains Customer and Vehicle
+Aggregation	RentalShop stores vehicles and customers
+Composition	RentalShop owns rental agreements
+Dependency	RentalAgreement uses CostCalculator
+Abstraction	Vehicle provides common behavior
+
+⸻
+
+Error Prevention Rules
+
+The system prevents the following invalid states:
+
+* A vehicle cannot be rented twice.
+* A rental cannot exist without a customer.
+* A rental cannot exist without a vehicle.
+* A returned vehicle automatically becomes available.
+* Rental prices are always calculated through CostCalculator.
+* Empty array positions are ignored using counter variables.
+
+⸻
+
+Future Improvements
+
+Possible extensions include:
+
+* File-based persistence.
+* Database support.
+* Graphical user interface.
+* Input validation.
+* Search and filtering.
+* Customer deletion.
+* Vehicle deletion.
+* Reservation functionality.
+* Multiple rental branches.
+* Reporting and statistics.
+* Java Collections Framework support.
+* Exception handling.
+* Unit testing.
