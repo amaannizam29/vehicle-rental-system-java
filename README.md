@@ -377,7 +377,46 @@ flowchart LR
 ```
 
 ⸻
+Runtime Object Structure
 
+```mermaid
+graph TD
+    Main --> Menu
+    Menu --> RentalShop
+
+    RentalShop --> Vehicles[Vehicle Array]
+    RentalShop --> Customers[Customer Array]
+    RentalShop --> Agreements[Rental Agreement Array]
+
+    Vehicles --> Car
+    Vehicles --> Truck
+    Vehicles --> Motorcycle
+
+    Agreements --> Vehicle
+    Agreements --> Customer
+    Agreements --> CostCalculator
+```
+⸻
+OOP Relationship Diagram
+
+```mermaid
+classDiagram
+    Vehicle <|-- Car
+    Vehicle <|-- Truck
+    Vehicle <|-- Motorcycle
+
+    RentalAgreement --> Vehicle
+    RentalAgreement --> Customer
+    RentalAgreement ..> CostCalculator
+
+    RentalShop o-- Vehicle
+    RentalShop o-- Customer
+    RentalShop *-- RentalAgreement
+
+    Menu *-- RentalShop
+    Main ..> Menu
+```
+⸻
 Program Workflow
 
 1. Main creates the Menu object.
@@ -391,17 +430,40 @@ Program Workflow
 
 ⸻
 
-Object-Oriented Concepts Used
+## Object-Oriented Concepts Used
 
-OOP Concept	Implementation
-Encapsulation	Private fields with getter/setter methods
-Inheritance	Car, Truck, Motorcycle extend Vehicle
-Polymorphism	displayInfo() method overriding
-Association	RentalAgreement contains Customer and Vehicle
-Aggregation	RentalShop stores vehicles and customers
-Composition	RentalShop owns rental agreements
-Dependency	RentalAgreement uses CostCalculator
-Abstraction	Vehicle provides common behavior
+| OOP Concept | Implementation in the Project |
+|-------------|------------------------------|
+| **Encapsulation** | Each class stores its own data and behavior together. For example, `Vehicle` encapsulates `id`, `model`, `dailyRate`, `available`, and methods such as `displayInfo()`. |
+| **Inheritance** | `Car`, `Truck`, and `Motorcycle` extend the `Vehicle` class and inherit its common properties and methods. |
+| **Polymorphism** | Each vehicle subclass overrides `displayInfo()`. When `RentalShop` calls `displayInfo()` on a `Vehicle` reference, the correct subclass method runs automatically. |
+| **Association** | `RentalAgreement` has a relationship with both `Vehicle` and `Customer`, because one agreement connects one customer with one vehicle. |
+| **Aggregation** | `RentalShop` aggregates collections of `Vehicle` and `Customer` objects using arrays. These objects can exist independently of the shop. |
+| **Composition** | `RentalShop` creates and owns `RentalAgreement` objects. The agreements exist only as part of the rental shop. |
+| **Dependency** | `RentalAgreement` depends on `CostCalculator` to calculate the rental price. |
+| **Abstraction** | `Vehicle` provides the common properties and behaviors shared by all vehicle types, hiding implementation details from other classes. |
+
+### Visual Representation
+
+```mermaid
+classDiagram
+    Vehicle <|-- Car
+    Vehicle <|-- Truck
+    Vehicle <|-- Motorcycle
+
+    RentalAgreement --> Vehicle
+    RentalAgreement --> Customer
+
+    RentalAgreement ..> CostCalculator
+
+    RentalShop o-- Vehicle
+    RentalShop o-- Customer
+
+    RentalShop *-- RentalAgreement
+
+    Menu *-- RentalShop
+    Main ..> Menu
+```
 
 ⸻
 
@@ -418,20 +480,3 @@ The system prevents the following invalid states:
 
 ⸻
 
-Future Improvements
-
-Possible extensions include:
-
-* File-based persistence.
-* Database support.
-* Graphical user interface.
-* Input validation.
-* Search and filtering.
-* Customer deletion.
-* Vehicle deletion.
-* Reservation functionality.
-* Multiple rental branches.
-* Reporting and statistics.
-* Java Collections Framework support.
-* Exception handling.
-* Unit testing.
