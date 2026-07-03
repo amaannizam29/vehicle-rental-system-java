@@ -191,7 +191,8 @@ A few choices worth explaining:
 - Vehicle is a normal class, not abstract, because abstract classes were not part of the course. I never create a plain Vehicle. Every vehicle is a Car, a Truck, or a Motorcycle.
 - The pricing rule sits in its own CostCalculator class, so it is in one place and easy to change.
 - A vehicle cannot be rented twice at once. Renting sets its available flag to false, and it only goes back to true on return. rentVehicle checks that flag before it creates an agreement.
-Developer Manual Additions
+
+## Developer Manual Additions
 
 Functional Requirements
 
